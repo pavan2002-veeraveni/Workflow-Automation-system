@@ -5,8 +5,8 @@
   "input_payload": {
     "document_preview": "INVOICE #INV-2026-4402\nVendor: Acme Cloud\nDescription: Enterprise Kubernetes & GPU Compute Cluster (Dec 2026)\nTotal Amount Due: $4,850.00"
   },
-  "created_at": "2026-12-25T05:54:10.835520+00:00",
-  "updated_at": "2026-12-25T05:54:10.927778+00:00",
+  "created_at": "2026-12-25T06:40:17.169370+00:00",
+  "updated_at": "2026-12-25T06:40:17.394441+00:00",
   "steps": {
     "check_vendor": {
       "run_id": "proof-hitl-03",
@@ -17,9 +17,9 @@
         "approved_vendor": true
       },
       "attempts": 1,
-      "duration_ms": 0.02,
+      "duration_ms": 0.01,
       "idempotency_key": null,
-      "updated_at": "2026-12-25T05:54:10.846753+00:00"
+      "updated_at": "2026-12-25T06:40:17.196108+00:00"
     },
     "classify": {
       "run_id": "proof-hitl-03",
@@ -29,7 +29,7 @@
         "category": "CLOUD_INFRASTRUCTURE",
         "total_amount": 4850.0,
         "currency": "USD",
-        "invoice_number": "OICE",
+        "invoice_number": "INV-2026-4402",
         "confidence": 0.94,
         "agent_mode": "deterministic_local_agent",
         "steps_taken": 4,
@@ -52,14 +52,14 @@
           {
             "step": 4,
             "action": "extract_invoice_id",
-            "invoice_number": "OICE"
+            "invoice_number": "INV-2026-4402"
           }
         ]
       },
       "attempts": 1,
-      "duration_ms": 0.19,
+      "duration_ms": 0.04,
       "idempotency_key": null,
-      "updated_at": "2026-12-25T05:54:10.861228+00:00"
+      "updated_at": "2026-12-25T06:40:17.231800+00:00"
     },
     "ingest": {
       "run_id": "proof-hitl-03",
@@ -70,9 +70,9 @@
         "char_count": 137
       },
       "attempts": 1,
-      "duration_ms": 0.01,
+      "duration_ms": 0.0,
       "idempotency_key": null,
-      "updated_at": "2026-12-25T05:54:10.838758+00:00"
+      "updated_at": "2026-12-25T06:40:17.178740+00:00"
     },
     "notify": {
       "run_id": "proof-hitl-03",
@@ -80,19 +80,19 @@
       "status": "done",
       "output": {
         "skipped": false,
-        "key": "8e8561102d2f349c2e03",
+        "key": "9bf977c5b429c4dc638b",
         "result": {
           "sent": true,
           "channel": "finance-alerts",
           "run_id": "proof-hitl-03",
-          "invoice_number": "OICE",
+          "invoice_number": "INV-2026-4402",
           "total_amount": 4850.0
         }
       },
       "attempts": 1,
-      "duration_ms": 5.75,
-      "idempotency_key": "8e8561102d2f349c2e03",
-      "updated_at": "2026-12-25T05:54:10.923317+00:00"
+      "duration_ms": 24.56,
+      "idempotency_key": "9bf977c5b429c4dc638b",
+      "updated_at": "2026-12-25T06:40:17.382306+00:00"
     },
     "post_to_ledger": {
       "run_id": "proof-hitl-03",
@@ -100,21 +100,21 @@
       "status": "done",
       "output": {
         "skipped": false,
-        "key": "bf6453560d479ce9f457",
+        "key": "7ad9735d6c8a7f4ce80a",
         "result": {
           "posted": true,
-          "entry_id": "LED-OICE",
+          "entry_id": "LED-INV-2026-4402",
           "run_id": "proof-hitl-03",
-          "invoice_number": "OICE",
+          "invoice_number": "INV-2026-4402",
           "category": "CLOUD_INFRASTRUCTURE",
           "total_amount": 4850.0,
           "vendor": "acme cloud"
         }
       },
       "attempts": 1,
-      "duration_ms": 5.46,
-      "idempotency_key": "bf6453560d479ce9f457",
-      "updated_at": "2026-12-25T05:54:10.911657+00:00"
+      "duration_ms": 9.72,
+      "idempotency_key": "7ad9735d6c8a7f4ce80a",
+      "updated_at": "2026-12-25T06:40:17.340637+00:00"
     },
     "review": {
       "run_id": "proof-hitl-03",
@@ -127,9 +127,9 @@
         "total_amount": 4850.0
       },
       "attempts": 1,
-      "duration_ms": 0.01,
+      "duration_ms": 0.0,
       "idempotency_key": null,
-      "updated_at": "2026-12-25T05:54:10.900149+00:00"
+      "updated_at": "2026-12-25T06:40:17.315854+00:00"
     },
     "validate_schema": {
       "run_id": "proof-hitl-03",
@@ -140,9 +140,9 @@
         "length": 137
       },
       "attempts": 1,
-      "duration_ms": 0.01,
+      "duration_ms": 0.0,
       "idempotency_key": null,
-      "updated_at": "2026-12-25T05:54:10.849261+00:00"
+      "updated_at": "2026-12-25T06:40:17.203597+00:00"
     }
   },
   "events": [
@@ -152,9 +152,9 @@
       "step": "ingest",
       "status": "done",
       "attempt": 1,
-      "duration_ms": 0.01,
+      "duration_ms": 0.0,
       "idempotency_key": null,
-      "timestamp": "2026-12-25T05:54:10.839965+00:00",
+      "timestamp": "2026-12-25T06:40:17.184153+00:00",
       "metadata": {}
     },
     {
@@ -163,9 +163,9 @@
       "step": "check_vendor",
       "status": "done",
       "attempt": 1,
-      "duration_ms": 0.02,
+      "duration_ms": 0.01,
       "idempotency_key": null,
-      "timestamp": "2026-12-25T05:54:10.848087+00:00",
+      "timestamp": "2026-12-25T06:40:17.200850+00:00",
       "metadata": {}
     },
     {
@@ -174,9 +174,9 @@
       "step": "validate_schema",
       "status": "done",
       "attempt": 1,
-      "duration_ms": 0.01,
+      "duration_ms": 0.0,
       "idempotency_key": null,
-      "timestamp": "2026-12-25T05:54:10.851035+00:00",
+      "timestamp": "2026-12-25T06:40:17.209170+00:00",
       "metadata": {}
     },
     {
@@ -185,9 +185,9 @@
       "step": "classify",
       "status": "done",
       "attempt": 1,
-      "duration_ms": 0.19,
+      "duration_ms": 0.04,
       "idempotency_key": null,
-      "timestamp": "2026-12-25T05:54:10.862688+00:00",
+      "timestamp": "2026-12-25T06:40:17.236547+00:00",
       "metadata": {}
     },
     {
@@ -198,7 +198,7 @@
       "attempt": 0,
       "duration_ms": 0.0,
       "idempotency_key": null,
-      "timestamp": "2026-12-25T05:54:10.868598+00:00",
+      "timestamp": "2026-12-25T06:40:17.251439+00:00",
       "metadata": {
         "gate": true
       }
@@ -211,7 +211,7 @@
       "attempt": 0,
       "duration_ms": 0.0,
       "idempotency_key": null,
-      "timestamp": "2026-12-25T05:54:10.877499+00:00",
+      "timestamp": "2026-12-25T06:40:17.277827+00:00",
       "metadata": {
         "reason": "already_done"
       }
@@ -224,7 +224,7 @@
       "attempt": 0,
       "duration_ms": 0.0,
       "idempotency_key": null,
-      "timestamp": "2026-12-25T05:54:10.883686+00:00",
+      "timestamp": "2026-12-25T06:40:17.289996+00:00",
       "metadata": {
         "reason": "already_done"
       }
@@ -237,7 +237,7 @@
       "attempt": 0,
       "duration_ms": 0.0,
       "idempotency_key": null,
-      "timestamp": "2026-12-25T05:54:10.886856+00:00",
+      "timestamp": "2026-12-25T06:40:17.292087+00:00",
       "metadata": {
         "reason": "already_done"
       }
@@ -250,7 +250,7 @@
       "attempt": 0,
       "duration_ms": 0.0,
       "idempotency_key": null,
-      "timestamp": "2026-12-25T05:54:10.895066+00:00",
+      "timestamp": "2026-12-25T06:40:17.307665+00:00",
       "metadata": {
         "reason": "already_done"
       }
@@ -261,9 +261,9 @@
       "step": "review",
       "status": "done",
       "attempt": 1,
-      "duration_ms": 0.01,
+      "duration_ms": 0.0,
       "idempotency_key": null,
-      "timestamp": "2026-12-25T05:54:10.901657+00:00",
+      "timestamp": "2026-12-25T06:40:17.320176+00:00",
       "metadata": {}
     },
     {
@@ -272,9 +272,9 @@
       "step": "post_to_ledger",
       "status": "done",
       "attempt": 1,
-      "duration_ms": 5.46,
-      "idempotency_key": "bf6453560d479ce9f457",
-      "timestamp": "2026-12-25T05:54:10.913231+00:00",
+      "duration_ms": 9.72,
+      "idempotency_key": "7ad9735d6c8a7f4ce80a",
+      "timestamp": "2026-12-25T06:40:17.344469+00:00",
       "metadata": {}
     },
     {
@@ -283,9 +283,9 @@
       "step": "notify",
       "status": "done",
       "attempt": 1,
-      "duration_ms": 5.75,
-      "idempotency_key": "8e8561102d2f349c2e03",
-      "timestamp": "2026-12-25T05:54:10.924667+00:00",
+      "duration_ms": 24.56,
+      "idempotency_key": "9bf977c5b429c4dc638b",
+      "timestamp": "2026-12-25T06:40:17.386195+00:00",
       "metadata": {}
     }
   ]

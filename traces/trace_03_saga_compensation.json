@@ -5,8 +5,8 @@
   "input_payload": {
     "document_preview": "INVOICE #INV-2026-4402\nVendor: Acme Cloud\nDescription: Enterprise Kubernetes & GPU Compute Cluster (Dec 2026)\nTotal Amount Due: $4,850.00"
   },
-  "created_at": "2026-12-25T05:54:10.934542+00:00",
-  "updated_at": "2026-12-25T05:54:11.052969+00:00",
+  "created_at": "2026-12-25T06:40:17.409929+00:00",
+  "updated_at": "2026-12-25T06:40:17.693332+00:00",
   "steps": {
     "check_vendor": {
       "run_id": "proof-saga-04",
@@ -17,9 +17,9 @@
         "approved_vendor": true
       },
       "attempts": 1,
-      "duration_ms": 0.03,
+      "duration_ms": 0.01,
       "idempotency_key": null,
-      "updated_at": "2026-12-25T05:54:10.951401+00:00"
+      "updated_at": "2026-12-25T06:40:17.430915+00:00"
     },
     "classify": {
       "run_id": "proof-saga-04",
@@ -29,7 +29,7 @@
         "category": "CLOUD_INFRASTRUCTURE",
         "total_amount": 4850.0,
         "currency": "USD",
-        "invoice_number": "OICE",
+        "invoice_number": "INV-2026-4402",
         "confidence": 0.94,
         "agent_mode": "deterministic_local_agent",
         "steps_taken": 4,
@@ -52,14 +52,14 @@
           {
             "step": 4,
             "action": "extract_invoice_id",
-            "invoice_number": "OICE"
+            "invoice_number": "INV-2026-4402"
           }
         ]
       },
       "attempts": 1,
-      "duration_ms": 0.2,
+      "duration_ms": 0.06,
       "idempotency_key": null,
-      "updated_at": "2026-12-25T05:54:10.959375+00:00"
+      "updated_at": "2026-12-25T06:40:17.475650+00:00"
     },
     "ingest": {
       "run_id": "proof-saga-04",
@@ -70,9 +70,9 @@
         "char_count": 137
       },
       "attempts": 1,
-      "duration_ms": 0.01,
+      "duration_ms": 0.0,
       "idempotency_key": null,
-      "updated_at": "2026-12-25T05:54:10.938403+00:00"
+      "updated_at": "2026-12-25T06:40:17.415857+00:00"
     },
     "notify": {
       "run_id": "proof-saga-04",
@@ -80,12 +80,12 @@
       "status": "dead_letter",
       "output": {
         "error": "SMTP/Webhook gateway unreachable (simulated dead-letter)",
-        "trace": "l last):\n  File \"/home/bard/topic11_workflow_automation/backend/engine.py\", line 239, in _execute_single_step\n    result = step.handler(ctx)\n  File \"/home/bard/topic11_workflow_automation/backend/steps.py\", line 102, in notify_stakeholders\n    raise ConnectionError(\"SMTP/Webhook gateway unreachable (simulated dead-letter)\")\nConnectionError: SMTP/Webhook gateway unreachable (simulated dead-letter)\n"
+        "trace": "mation\\backend\\engine.py\", line 245, in _execute_single_step\n    result = step.handler(ctx)\n  File \"C:\\Users\\chinn\\Downloads\\topic11_workflow_automation_system\\topic11_workflow_automation\\backend\\steps.py\", line 102, in notify_stakeholders\n    raise ConnectionError(\"SMTP/Webhook gateway unreachable (simulated dead-letter)\")\nConnectionError: SMTP/Webhook gateway unreachable (simulated dead-letter)\n"
       },
       "attempts": 2,
-      "duration_ms": 0.03,
+      "duration_ms": 0.02,
       "idempotency_key": null,
-      "updated_at": "2026-12-25T05:54:11.039125+00:00"
+      "updated_at": "2026-12-25T06:40:17.636565+00:00"
     },
     "post_to_ledger": {
       "run_id": "proof-saga-04",
@@ -94,12 +94,12 @@
       "output": {
         "original": {
           "skipped": false,
-          "key": "31697419f1f10420ad4f",
+          "key": "c31d520d49bcc7e6f3e6",
           "result": {
             "posted": true,
-            "entry_id": "LED-OICE",
+            "entry_id": "LED-INV-2026-4402",
             "run_id": "proof-saga-04",
-            "invoice_number": "OICE",
+            "invoice_number": "INV-2026-4402",
             "category": "CLOUD_INFRASTRUCTURE",
             "total_amount": 4850.0,
             "vendor": "acme cloud"
@@ -107,7 +107,7 @@
         },
         "compensation": {
           "compensated": true,
-          "key": "31697419f1f10420ad4f",
+          "key": "c31d520d49bcc7e6f3e6",
           "compensation_result": {
             "action": "void_ledger_entry",
             "status": "reversed"
@@ -115,9 +115,9 @@
         }
       },
       "attempts": 1,
-      "duration_ms": 4.1,
-      "idempotency_key": "31697419f1f10420ad4f",
-      "updated_at": "2026-12-25T05:54:11.048679+00:00"
+      "duration_ms": 24.73,
+      "idempotency_key": "c31d520d49bcc7e6f3e6",
+      "updated_at": "2026-12-25T06:40:17.679191+00:00"
     },
     "review": {
       "run_id": "proof-saga-04",
@@ -130,9 +130,9 @@
         "total_amount": 4850.0
       },
       "attempts": 1,
-      "duration_ms": 0.01,
+      "duration_ms": 0.0,
       "idempotency_key": null,
-      "updated_at": "2026-12-25T05:54:10.965577+00:00"
+      "updated_at": "2026-12-25T06:40:17.496000+00:00"
     },
     "validate_schema": {
       "run_id": "proof-saga-04",
@@ -143,9 +143,9 @@
         "length": 137
       },
       "attempts": 1,
-      "duration_ms": 0.01,
+      "duration_ms": 0.0,
       "idempotency_key": null,
-      "updated_at": "2026-12-25T05:54:10.945586+00:00"
+      "updated_at": "2026-12-25T06:40:17.436896+00:00"
     }
   },
   "events": [
@@ -155,31 +155,31 @@
       "step": "ingest",
       "status": "done",
       "attempt": 1,
-      "duration_ms": 0.01,
+      "duration_ms": 0.0,
       "idempotency_key": null,
-      "timestamp": "2026-12-25T05:54:10.939791+00:00",
+      "timestamp": "2026-12-25T06:40:17.420682+00:00",
       "metadata": {}
     },
     {
       "id": 37,
       "run_id": "proof-saga-04",
-      "step": "validate_schema",
+      "step": "check_vendor",
       "status": "done",
       "attempt": 1,
       "duration_ms": 0.01,
       "idempotency_key": null,
-      "timestamp": "2026-12-25T05:54:10.946894+00:00",
+      "timestamp": "2026-12-25T06:40:17.435034+00:00",
       "metadata": {}
     },
     {
       "id": 38,
       "run_id": "proof-saga-04",
-      "step": "check_vendor",
+      "step": "validate_schema",
       "status": "done",
       "attempt": 1,
-      "duration_ms": 0.03,
+      "duration_ms": 0.0,
       "idempotency_key": null,
-      "timestamp": "2026-12-25T05:54:10.953231+00:00",
+      "timestamp": "2026-12-25T06:40:17.441392+00:00",
       "metadata": {}
     },
     {
@@ -188,9 +188,9 @@
       "step": "classify",
       "status": "done",
       "attempt": 1,
-      "duration_ms": 0.2,
+      "duration_ms": 0.06,
       "idempotency_key": null,
-      "timestamp": "2026-12-25T05:54:10.960927+00:00",
+      "timestamp": "2026-12-25T06:40:17.481421+00:00",
       "metadata": {}
     },
     {
@@ -199,9 +199,9 @@
       "step": "review",
       "status": "done",
       "attempt": 1,
-      "duration_ms": 0.01,
+      "duration_ms": 0.0,
       "idempotency_key": null,
-      "timestamp": "2026-12-25T05:54:10.966981+00:00",
+      "timestamp": "2026-12-25T06:40:17.500247+00:00",
       "metadata": {}
     },
     {
@@ -210,9 +210,9 @@
       "step": "post_to_ledger",
       "status": "done",
       "attempt": 1,
-      "duration_ms": 4.15,
-      "idempotency_key": "31697419f1f10420ad4f",
-      "timestamp": "2026-12-25T05:54:10.976975+00:00",
+      "duration_ms": 31.24,
+      "idempotency_key": "c31d520d49bcc7e6f3e6",
+      "timestamp": "2026-12-25T06:40:17.551811+00:00",
       "metadata": {}
     },
     {
@@ -223,7 +223,7 @@
       "attempt": 1,
       "duration_ms": 0.01,
       "idempotency_key": null,
-      "timestamp": "2026-12-25T05:54:10.982809+00:00",
+      "timestamp": "2026-12-25T06:40:17.571164+00:00",
       "metadata": {
         "error": "SMTP/Webhook gateway unreachable (simulated dead-letter)"
       }
@@ -234,9 +234,9 @@
       "step": "notify",
       "status": "dead_letter",
       "attempt": 2,
-      "duration_ms": 0.03,
+      "duration_ms": 0.02,
       "idempotency_key": null,
-      "timestamp": "2026-12-25T05:54:11.040839+00:00",
+      "timestamp": "2026-12-25T06:40:17.643105+00:00",
       "metadata": {
         "error": "SMTP/Webhook gateway unreachable (simulated dead-letter)"
       }
@@ -247,13 +247,13 @@
       "step": "post_to_ledger",
       "status": "compensated",
       "attempt": 1,
-      "duration_ms": 4.1,
-      "idempotency_key": "31697419f1f10420ad4f",
-      "timestamp": "2026-12-25T05:54:11.050098+00:00",
+      "duration_ms": 24.73,
+      "idempotency_key": "c31d520d49bcc7e6f3e6",
+      "timestamp": "2026-12-25T06:40:17.684273+00:00",
       "metadata": {
         "compensation": {
           "compensated": true,
-          "key": "31697419f1f10420ad4f",
+          "key": "c31d520d49bcc7e6f3e6",
           "compensation_result": {
             "action": "void_ledger_entry",
             "status": "reversed"

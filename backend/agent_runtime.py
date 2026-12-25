@@ -1,9 +1,8 @@
 """
 agent_runtime.py - Bounded Agent Runtime for the single justified Agentic Step (`classify`).
-Uses an external LLM if OPENAI_API_KEY is set, otherwise runs a deterministic local
-Reason -> Act -> Observe extraction loop so the system works 100% offline with zero leaked keys.
+Runs a deterministic local Reason -> Act -> Observe extraction loop so the system works
+100% offline with zero leaked API keys or external billing dependencies.
 """
-import os
 import re
 from typing import Any
 
@@ -67,7 +66,7 @@ class DocumentAgent:
             "currency": "USD",
             "invoice_number": invoice_number,
             "confidence": 0.94,
-            "agent_mode": "llm" if os.getenv("OPENAI_API_KEY") else "deterministic_local_agent",
+            "agent_mode": "deterministic_local_agent",
             "steps_taken": len(steps_trace),
             "trace": steps_trace,
         }

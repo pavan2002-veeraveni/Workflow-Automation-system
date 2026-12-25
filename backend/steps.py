@@ -118,7 +118,7 @@ def notify_stakeholders(ctx: dict) -> dict:
     )
 
 
-def build_invoice_workflow(classify_retries: int = 1) -> list[Step]:
+def build_invoice_workflow(classify_retries: int = 4) -> list[Step]:
     return [
         Step(
             id="ingest",

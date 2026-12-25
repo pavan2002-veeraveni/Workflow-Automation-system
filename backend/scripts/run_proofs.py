@@ -95,6 +95,11 @@ def proof_2_double_run_idempotency() -> dict:
     ledger_2 = json.loads(LEDGER_PATH.read_text(encoding="utf-8"))
     count_2 = len(ledger_2)
 
+    details = get_run_details(run_id, db_path=DB_PATH)
+    (TRACES_DIR / "trace_04_double_run_idempotency.json").write_text(
+        json.dumps(details, indent=2, default=str), encoding="utf-8"
+    )
+
     return {
         "run_id": run_id,
         "run_1_status": r1["status"],
@@ -198,9 +203,63 @@ def proof_5_reliability_benchmark_30_runs() -> dict:
 
     post_events = read_events(post_events_path, limit=10000)
     post_metrics = compute_reliability_metrics(post_events)
+
+    # Also append post-fix events into main events.jsonl so both benchmarks are auditable
+    with EVENTS_PATH.open("a", encoding="utf-8") as f:
+        for ev in post_events:
+            f.write(json.dumps(ev) + "\n")
     post_events_path.unlink()
 
     return {"pre_fix": pre_metrics, "post_fix": post_metrics}
+
+
+def write_transcripts(summary: dict) -> None:
+    docs_dir = ROOT / "docs"
+    docs_dir.mkdir(exist_ok=True)
+    p1 = summary["proof_1_crash_resume"]
+    p2 = summary["proof_2_idempotency"]
+    p3 = summary["proof_3_hitl"]
+    p4 = summary["proof_4_saga"]
+    md = f"""# Execution Transcripts (Tasks 1–3 & Stretch Task)
+
+Generated automatically by `python backend/scripts/run_proofs.py`.
+
+## 1. Crash & Resume Transcript (Task 1)
+- **Run ID:** `{p1['run_id']}`
+- **Completed before `SIGKILL`:** `{p1['completed_before_crash']}`
+- **Skipped on resume (loaded from SQLite):** `{p1['skipped_on_resume']}`
+- **Final status:** `{p1['final_status']}`
+- **Full JSON trace:** [`traces/trace_01_crash_resume.json`](../traces/trace_01_crash_resume.json)
+
+## 2. Double-Run Idempotency Transcript (Task 2)
+- **Run ID:** `{p2['run_id']}`
+- **Run 1 status:** `{p2['run_1_status']}` → Ledger entries: `{p2['ledger_entries_after_run_1']}`
+- **Run 2 status (same `run_id`):** `{p2['run_2_status']}` → Ledger entries: `{p2['ledger_entries_after_run_2']}`
+- **Duplicate side effects:** `{p2['duplicate_side_effects']}`
+- **Full JSON trace:** [`traces/trace_04_double_run_idempotency.json`](../traces/trace_04_double_run_idempotency.json)
+
+## 3. Human-in-the-Loop Pause, Approve & Resume Transcript (Task 3)
+- **Run ID:** `{p3['run_id']}`
+- **Initial run paused status:** `{p3['paused_status']}` at step `{p3['paused_at']}`
+- **Approval action:** `approved:review = True`, `approved_by = "cfo_reviewer"`
+- **Resumed run final status:** `{p3['resumed_status']}`
+- **Agent extraction reviewed before approval:**
+```json
+{json.dumps(p3['agent_output'], indent=2)}
+```
+- **Full JSON trace:** [`traces/trace_02_hitl_approval.json`](../traces/trace_02_hitl_approval.json)
+
+## 4. Saga Compensation Rollback Transcript (Stretch Task)
+- **Run ID:** `{p4['run_id']}`
+- **Failed step (dead-letter):** `{p4['failed_at']}`
+- **Final run status:** `{p4['status']}`
+- **Compensations executed (reverse topological order):**
+```json
+{json.dumps(p4['compensations'], indent=2)}
+```
+- **Full JSON trace:** [`traces/trace_03_saga_compensation.json`](../traces/trace_03_saga_compensation.json)
+"""
+    (docs_dir / "TRANSCRIPTS.md").write_text(md, encoding="utf-8")
 
 
 if __name__ == "__main__":
@@ -212,4 +271,5 @@ if __name__ == "__main__":
         "proof_4_saga": proof_4_saga_compensation(),
         "proof_5_benchmark": proof_5_reliability_benchmark_30_runs(),
     }
+    write_transcripts(summary)
     print(json.dumps(summary, indent=2))
