@@ -8,3 +8,5 @@ frontend/dist/
 .pytest_cache/
 backend/runs.db
 backend/runs.db-*
+.auth_secret
+backend/.auth_secret

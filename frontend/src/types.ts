@@ -1,3 +1,31 @@
+export type UserRole = "viewer" | "operator" | "approver" | "admin";
+
+export interface UserProfile {
+  id: string;
+  username: string;
+  role: UserRole;
+  is_active: boolean;
+  permissions: string[];
+  created_at: string;
+}
+
+export interface AuthResponse {
+  access_token: string;
+  token_type: string;
+  user: UserProfile;
+}
+
+export interface AuditLogEntry {
+  id: number;
+  username: string | null;
+  role: string | null;
+  action: string;
+  resource: string;
+  allowed: boolean;
+  detail: string;
+  timestamp: string;
+}
+
 export interface StepDef {
   id: string;
   depends_on: string[];

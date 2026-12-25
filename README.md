@@ -54,6 +54,7 @@ Finally, pairing the Human-in-the-Loop approval gate with Saga compensating tran
 - [System Design & Architecture](docs/SYSTEM_DESIGN.md)
 - [Implementation Guide](docs/IMPLEMENTATION_GUIDE.md)
 - [API Reference](docs/API_REFERENCE.md)
+- [RBAC & Security Guide](docs/RBAC_SECURITY.md)
 - [Docker & Deployment Guide](docs/DOCKER_AND_DEPLOYMENT.md)
 - [CI/CD Pipeline Guide](docs/CICD_PIPELINE.md)
 - [Assessment Checklist & Rubric Mapping](docs/ASSESSMENT_CHECKLIST.md)

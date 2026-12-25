@@ -6,24 +6,30 @@ Base URLs:
 - **Local Dev (`uvicorn api:app --port 8011`):** `http://127.0.0.1:8011/api`
 - **Interactive OpenAPI / Swagger UI:** `http://localhost:8011/docs`
 
-All endpoints accept and return `application/json`. CORS is enabled for browser dashboards.
+All endpoints except `/api/health`, `/api/auth/login`, and `/api/auth/register` require **`Authorization: Bearer <access_token>`**. Missing/invalid tokens return **`401 Unauthorized`**; insufficient role permissions return **`403 Forbidden`** and are logged in `audit_logs`. See [`RBAC_SECURITY.md`](RBAC_SECURITY.md) for the full role matrix and demo accounts.
 
 ---
 
 ## Endpoints Summary
 
-| Method | Path | Purpose |
-| :--- | :--- | :--- |
-| `GET` | `/api/health` | Liveness/readiness health check |
-| `GET` | `/api/workflow/definition` | Return the 7-step DAG definition |
-| `POST` | `/api/runs` | Start a new workflow run (normal HITL, auto-approve, or Saga chaos) |
-| `GET` | `/api/runs` | List recent workflow runs |
-| `GET` | `/api/runs/{run_id}` | Retrieve full run state, step outputs, and event timeline |
-| `POST` | `/api/runs/{run_id}/resume` | Resume a paused/crashed run (or prove idempotent re-run) |
-| `POST` | `/api/runs/{run_id}/approve/{step_id}` | Approve or reject a HITL gate and resume execution |
-| `GET` | `/api/ledger` | List all recorded idempotent side effects and Saga compensations |
-| `GET` | `/api/observability/events` | Return recent structured JSON events (`?limit=200`) |
-| `GET` | `/api/observability/metrics` | Compute per-step reliability metrics across all events |
+| Method | Path | Permission / Auth | Purpose |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/health` | Public | Liveness/readiness health check |
+| `POST` | `/api/auth/register` | Public | Self-register a `viewer` account and return JWT |
+| `POST` | `/api/auth/login` | Public | Authenticate credentials and return HS256 JWT |
+| `GET` | `/api/auth/me` | Authenticated | Return current user profile & effective permissions |
+| `GET` | `/api/auth/users` | `users:manage` (`admin`) | List users (password hashes omitted) |
+| `PATCH` | `/api/auth/users/{user_id}/role` | `users:manage` (`admin`) | Change a user's role |
+| `GET` | `/api/auth/audit` | `audit:read` (`admin`) | View RBAC allow/deny security audit trail |
+| `GET` | `/api/workflow/definition` | `workflow:read` | Return the 7-step DAG definition |
+| `POST` | `/api/runs` | `runs:create` (+ `runs:auto_approve` / `runs:chaos` if flagged) | Start a new workflow run |
+| `GET` | `/api/runs` | `runs:read` | List recent workflow runs |
+| `GET` | `/api/runs/{run_id}` | `runs:read` | Retrieve full run state, step outputs, and event timeline |
+| `POST` | `/api/runs/{run_id}/resume` | `runs:resume` | Resume a paused/crashed run (or prove idempotent re-run) |
+| `POST` | `/api/runs/{run_id}/approve/{step_id}` | `runs:approve` | Approve or reject a HITL gate (actor attributed server-side) |
+| `GET` | `/api/ledger` | `ledger:read` | List all recorded idempotent side effects and Saga compensations |
+| `GET` | `/api/observability/events` | `observability:read` | Return recent structured JSON events (`?limit=200`) |
+| `GET` | `/api/observability/metrics` | `observability:read` | Compute per-step reliability metrics across all events |
 
 ---
 

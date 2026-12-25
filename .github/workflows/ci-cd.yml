@@ -51,8 +51,8 @@ jobs:
       - name: Compile-check backend Python modules
         run: python -m compileall -q "$BACKEND_DIR"
 
-      - name: Run unit & integration test suite
-        run: pytest "$BACKEND_DIR/tests/test_workflow.py" -v --junitxml=backend-junit.xml
+      - name: Run unit & integration test suite (workflow + RBAC auth)
+        run: pytest "$BACKEND_DIR/tests/" -v --junitxml=backend-junit.xml
 
       - name: Run automated workflow proofs (crash-resume, idempotency, HITL, saga, 30-run benchmark)
         run: |
@@ -72,33 +72,46 @@ jobs:
 
           client = TestClient(app)
 
-          # Health & workflow definition
+          # Health is public
           r = client.get("/api/health")
           assert r.status_code == 200 and r.json()["status"] == "ok", r.text
 
-          r = client.get("/api/workflow/definition")
+          # Protected endpoint must reject unauthenticated callers
+          assert client.get("/api/workflow/definition").status_code == 401
+
+          # Authenticate as admin and verify full workflow + RBAC
+          login_resp = client.post("/api/auth/login", json={"username": "admin", "password": "AdminPass123!"})
+          assert login_resp.status_code == 200, login_resp.text
+          admin_hdr = {"Authorization": f"Bearer {login_resp.json()['access_token']}"}
+
+          viewer_resp = client.post("/api/auth/login", json={"username": "viewer", "password": "ViewerPass123!"})
+          assert viewer_resp.status_code == 200, viewer_resp.text
+          viewer_hdr = {"Authorization": f"Bearer {viewer_resp.json()['access_token']}"}
+          assert client.post("/api/runs", json={"run_id": "ci-deny"}, headers=viewer_hdr).status_code == 403
+
+          r = client.get("/api/workflow/definition", headers=admin_hdr)
           assert r.status_code == 200 and len(r.json()) == 7, r.text
 
           # HITL pause -> approve -> resume idempotency
-          r = client.post("/api/runs", json={"run_id": "ci-hitl-01", "auto_approve": False})
+          r = client.post("/api/runs", json={"run_id": "ci-hitl-01", "auto_approve": False}, headers=admin_hdr)
           assert r.status_code == 200 and r.json()["status"] == "awaiting_approval", r.text
 
-          r = client.post("/api/runs/ci-hitl-01/approve/review", json={"approved": True, "approved_by": "ci"})
+          r = client.post("/api/runs/ci-hitl-01/approve/review", json={"approved": True}, headers=admin_hdr)
           assert r.status_code == 200 and r.json()["status"] == "completed", r.text
 
-          r = client.post("/api/runs/ci-hitl-01/resume")
+          r = client.post("/api/runs/ci-hitl-01/resume", headers=admin_hdr)
           assert r.status_code == 200 and r.json()["status"] == "completed", r.text
 
           # Saga compensation rollback
-          r = client.post("/api/runs", json={"run_id": "ci-saga-01", "auto_approve": True, "inject_notify_dead_letter": True})
+          r = client.post("/api/runs", json={"run_id": "ci-saga-01", "auto_approve": True, "inject_notify_dead_letter": True}, headers=admin_hdr)
           assert r.status_code == 200 and r.json()["status"] == "compensated", r.text
 
-          # Ledger & observability endpoints
-          for path in ("/api/runs", "/api/ledger", "/api/observability/events", "/api/observability/metrics"):
-              resp = client.get(path)
+          # Ledger, observability, and admin endpoints
+          for path in ("/api/runs", "/api/ledger", "/api/observability/events", "/api/observability/metrics", "/api/auth/users", "/api/auth/audit"):
+              resp = client.get(path, headers=admin_hdr)
               assert resp.status_code == 200 and isinstance(resp.json(), list), f"{path}: {resp.text}"
-          assert len(client.get("/api/observability/metrics").json()) >= 6
-          print("All FastAPI endpoint smoke tests passed.")
+          assert len(client.get("/api/observability/metrics", headers=admin_hdr).json()) >= 6
+          print("All FastAPI RBAC & workflow endpoint smoke tests passed.")
           EOF
 
       - name: Upload backend test & proof artifacts
@@ -224,8 +237,18 @@ jobs:
           # Verify frontend HTML serves cleanly
           curl -sf "http://127.0.0.1:${PREVIEW_PORT}/" | grep -q "Topic 11"
 
+          # Verify unauthenticated API request returns 401
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:${API_PORT}/api/workflow/definition)" = "401"
+
+          # Authenticate as admin
+          TOKEN=$(curl -sf -X POST "http://127.0.0.1:${API_PORT}/api/auth/login" \
+            -H "Content-Type: application/json" \
+            -d '{"username":"admin","password":"AdminPass123!"}' | \
+            python -c "import sys,json; print(json.load(sys.stdin)['access_token'])")
+
           # Verify CORS & workflow API endpoints
           curl -sf -H "Origin: http://127.0.0.1:${PREVIEW_PORT}" \
+            -H "Authorization: Bearer ${TOKEN}" \
             -D - "http://127.0.0.1:${API_PORT}/api/workflow/definition" -o /tmp/wf.json | \
             grep -iq "access-control-allow-origin"
 
@@ -239,12 +262,14 @@ jobs:
           # Execute a live end-to-end HITL workflow round trip
           RUN_JSON=$(curl -sf -X POST "http://127.0.0.1:${API_PORT}/api/runs" \
             -H "Content-Type: application/json" \
+            -H "Authorization: Bearer ${TOKEN}" \
             -d '{"run_id":"ci-e2e-01","auto_approve":false}')
           echo "$RUN_JSON" | python -c "import sys,json; d=json.load(sys.stdin); assert d['status']=='awaiting_approval', d"
 
           APPROVE_JSON=$(curl -sf -X POST "http://127.0.0.1:${API_PORT}/api/runs/ci-e2e-01/approve/review" \
             -H "Content-Type: application/json" \
-            -d '{"approved":true,"approved_by":"ci_e2e"}')
+            -H "Authorization: Bearer ${TOKEN}" \
+            -d '{"approved":true}')
           echo "$APPROVE_JSON" | python -c "import sys,json; d=json.load(sys.stdin); assert d['status']=='completed', d"
 
       - name: Print server logs on failure
@@ -276,12 +301,18 @@ jobs:
           docker compose config --quiet
           docker compose up -d --build --wait
 
-      - name: Verify Nginx proxy & backend health
+      - name: Verify Nginx proxy, RBAC auth & backend health
         run: |
           test "$(curl -sf http://127.0.0.1:5174/healthz)" = "ok"
           curl -sf http://127.0.0.1:5174/api/health | grep -q '"ok"'
-          curl -sf http://127.0.0.1:5174/api/workflow/definition | python -c "import sys,json; assert len(json.load(sys.stdin)) == 7"
-          docker compose exec -T backend pytest tests/test_workflow.py -v
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:5174/api/workflow/definition)" = "401"
+          TOKEN=$(curl -sf -X POST http://127.0.0.1:5174/api/auth/login \
+            -H "Content-Type: application/json" \
+            -d '{"username":"admin","password":"AdminPass123!"}' | \
+            python -c "import sys,json; print(json.load(sys.stdin)['access_token'])")
+          curl -sf -H "Authorization: Bearer ${TOKEN}" http://127.0.0.1:5174/api/workflow/definition | \
+            python -c "import sys,json; assert len(json.load(sys.stdin)) == 7"
+          docker compose exec -T backend pytest tests/ -v
 
       - name: Print container logs on failure
         if: failure()

@@ -1,16 +1,97 @@
-const API_BASE = import.meta.env.VITE_API_BASE || "http://127.0.0.1:8011/api";
+import { AuthResponse, AuditLogEntry, UserProfile, UserRole } from "./types";
 
-async function parseJsonOrThrow(r: Response) {
+const API_BASE = import.meta.env.VITE_API_BASE || "http://127.0.0.1:8011/api";
+const TOKEN_KEY = "topic11_auth_token";
+
+let unauthorizedHandler: (() => void) | null = null;
+
+export function setUnauthorizedHandler(fn: (() => void) | null) {
+  unauthorizedHandler = fn;
+}
+
+export function getStoredToken(): string | null {
+  return localStorage.getItem(TOKEN_KEY);
+}
+
+export function setStoredToken(token: string | null) {
+  if (token) {
+    localStorage.setItem(TOKEN_KEY, token);
+  } else {
+    localStorage.removeItem(TOKEN_KEY);
+  }
+}
+
+async function apiFetch(path: string, init: RequestInit = {}, authRequired = true) {
+  const headers = new Headers(init.headers || {});
+  if (init.body && !headers.has("Content-Type")) {
+    headers.set("Content-Type", "application/json");
+  }
+  const token = getStoredToken();
+  if (token && authRequired) {
+    headers.set("Authorization", `Bearer ${token}`);
+  }
+
+  const r = await fetch(`${API_BASE}${path}`, { ...init, headers });
+  if (r.status === 401 && authRequired && unauthorizedHandler) {
+    unauthorizedHandler();
+  }
   if (!r.ok) {
-    const text = await r.text().catch(() => "");
-    throw new Error(`API ${r.status} ${r.statusText} (${r.url})${text ? `: ${text}` : ""}`);
+    const raw = await r.text().catch(() => "");
+    let message = `API ${r.status} ${r.statusText}`;
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed?.detail) message = `${r.status}: ${parsed.detail}`;
+      } catch {
+        message = `${r.status}: ${raw}`;
+      }
+    }
+    throw new Error(message);
   }
   return r.json();
 }
 
+export async function loginUser(username: string, password: string): Promise<AuthResponse> {
+  const res = await apiFetch(
+    "/auth/login",
+    { method: "POST", body: JSON.stringify({ username, password }) },
+    false
+  );
+  setStoredToken(res.access_token);
+  return res;
+}
+
+export async function registerUser(username: string, password: string): Promise<AuthResponse> {
+  const res = await apiFetch(
+    "/auth/register",
+    { method: "POST", body: JSON.stringify({ username, password }) },
+    false
+  );
+  setStoredToken(res.access_token);
+  return res;
+}
+
+export async function fetchMe(): Promise<UserProfile> {
+  return apiFetch("/auth/me");
+}
+
+export async function fetchUsers(): Promise<UserProfile[]> {
+  return apiFetch("/auth/users");
+}
+
+export async function updateUserRole(userId: string, role: UserRole): Promise<UserProfile> {
+  return apiFetch(`/auth/users/${userId}/role`, {
+    method: "PATCH",
+    body: JSON.stringify({ role }),
+  });
+}
+
+export async function fetchAuditLogs(limit = 50): Promise<AuditLogEntry[]> {
+  return apiFetch(`/auth/audit?limit=${limit}`);
+}
+
 export async function fetchWorkflowDef() {
-  const r = await fetch(`${API_BASE}/workflow/definition`);
-  return parseJsonOrThrow(r);
+  return apiFetch("/workflow/definition");
 }
 
 export async function startRun(payload: {
@@ -19,49 +100,36 @@ export async function startRun(payload: {
   auto_approve?: boolean;
   inject_notify_dead_letter?: boolean;
 }) {
-  const r = await fetch(`${API_BASE}/runs`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  return parseJsonOrThrow(r);
+  return apiFetch("/runs", { method: "POST", body: JSON.stringify(payload) });
 }
 
 export async function fetchRuns() {
-  const r = await fetch(`${API_BASE}/runs`);
-  return parseJsonOrThrow(r);
+  return apiFetch("/runs");
 }
 
 export async function fetchRunDetails(runId: string) {
-  const r = await fetch(`${API_BASE}/runs/${runId}`);
-  return parseJsonOrThrow(r);
+  return apiFetch(`/runs/${runId}`);
 }
 
 export async function approveStep(runId: string, stepId: string, approved = true) {
-  const r = await fetch(`${API_BASE}/runs/${runId}/approve/${stepId}`, {
+  return apiFetch(`/runs/${runId}/approve/${stepId}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ approved, approved_by: "dashboard_operator" }),
+    body: JSON.stringify({ approved }),
   });
-  return parseJsonOrThrow(r);
 }
 
 export async function resumeRun(runId: string) {
-  const r = await fetch(`${API_BASE}/runs/${runId}/resume`, { method: "POST" });
-  return parseJsonOrThrow(r);
+  return apiFetch(`/runs/${runId}/resume`, { method: "POST" });
 }
 
 export async function fetchLedger() {
-  const r = await fetch(`${API_BASE}/ledger`);
-  return parseJsonOrThrow(r);
+  return apiFetch("/ledger");
 }
 
 export async function fetchEvents() {
-  const r = await fetch(`${API_BASE}/observability/events`);
-  return parseJsonOrThrow(r);
+  return apiFetch("/observability/events");
 }
 
 export async function fetchMetrics() {
-  const r = await fetch(`${API_BASE}/observability/metrics`);
-  return parseJsonOrThrow(r);
+  return apiFetch("/observability/metrics");
 }
