@@ -1,0 +1,2054 @@
+{
+  "0091278c03f0454646a7": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:11.889336+00:00",
+    "idempotency_key": "0091278c03f0454646a7",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-11",
+      "sent": true,
+      "total_amount": 1275.0
+    },
+    "run_id": "bench-pre-11",
+    "step": "notify"
+  },
+  "00deb03f7da0857ea941": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:11.299942+00:00",
+    "idempotency_key": "00deb03f7da0857ea941",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-03",
+      "total_amount": 1075.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-03",
+    "step": "post_to_ledger"
+  },
+  "02e6c72664a5cd51f94b": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.695312+00:00",
+    "idempotency_key": "02e6c72664a5cd51f94b",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-22",
+      "sent": true,
+      "total_amount": 1550.0
+    },
+    "run_id": "bench-pre-22",
+    "step": "notify"
+  },
+  "04b86ed1189b664aec42": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.485305+00:00",
+    "idempotency_key": "04b86ed1189b664aec42",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-18",
+      "total_amount": 1450.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-18",
+    "step": "post_to_ledger"
+  },
+  "063436ad1c3291575e83": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:10.713984+00:00",
+    "idempotency_key": "063436ad1c3291575e83",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "proof-crash-resume-01",
+      "total_amount": 4850.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "proof-crash-resume-01",
+    "step": "post_to_ledger"
+  },
+  "07dfd29bd3242b8695f9": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.661483+00:00",
+    "idempotency_key": "07dfd29bd3242b8695f9",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-21",
+      "total_amount": 1525.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-21",
+    "step": "post_to_ledger"
+  },
+  "086114661243ad3cd2fa": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.586688+00:00",
+    "idempotency_key": "086114661243ad3cd2fa",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-20",
+      "sent": true,
+      "total_amount": 1500.0
+    },
+    "run_id": "bench-pre-20",
+    "step": "notify"
+  },
+  "09acc4f7707e95bfdda0": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.190597+00:00",
+    "idempotency_key": "09acc4f7707e95bfdda0",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-14",
+      "total_amount": 1350.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-14",
+    "step": "post_to_ledger"
+  },
+  "0cd50c0f78f26e46211c": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:11.358913+00:00",
+    "idempotency_key": "0cd50c0f78f26e46211c",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-04",
+      "total_amount": 1100.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-04",
+    "step": "post_to_ledger"
+  },
+  "0fce972e2f381fdb30b9": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T06:09:33.969540+00:00",
+    "idempotency_key": "0fce972e2f381fdb30b9",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "run-3eecfbc0",
+      "sent": true,
+      "total_amount": 4250.0
+    },
+    "run_id": "run-3eecfbc0",
+    "step": "notify"
+  },
+  "10c6ea28e2451cf78c3e": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:11.095390+00:00",
+    "idempotency_key": "10c6ea28e2451cf78c3e",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-01",
+      "total_amount": 1025.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-01",
+    "step": "post_to_ledger"
+  },
+  "183b0b1dba3b0b3e1f8f": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:15.180093+00:00",
+    "idempotency_key": "183b0b1dba3b0b3e1f8f",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-27",
+      "total_amount": 1675.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-27",
+    "step": "post_to_ledger"
+  },
+  "1cdf6d3d32a3fe0d500c": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.069231+00:00",
+    "idempotency_key": "1cdf6d3d32a3fe0d500c",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-28",
+      "total_amount": 1700.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-28",
+    "step": "post_to_ledger"
+  },
+  "1e068abaab43b69e4ecf": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:15.238653+00:00",
+    "idempotency_key": "1e068abaab43b69e4ecf",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-28",
+      "total_amount": 1700.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-28",
+    "step": "post_to_ledger"
+  },
+  "1f07e3790f5cbddb4658": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.604132+00:00",
+    "idempotency_key": "1f07e3790f5cbddb4658",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-20",
+      "total_amount": 1500.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-20",
+    "step": "post_to_ledger"
+  },
+  "20cac5458dcaa1fd37d1": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.180505+00:00",
+    "idempotency_key": "20cac5458dcaa1fd37d1",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-30",
+      "total_amount": 1750.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-30",
+    "step": "post_to_ledger"
+  },
+  "2217800da59c7878abfe": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:15.003170+00:00",
+    "idempotency_key": "2217800da59c7878abfe",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-24",
+      "total_amount": 1600.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-24",
+    "step": "post_to_ledger"
+  },
+  "2924f23709346e22db83": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:15.192033+00:00",
+    "idempotency_key": "2924f23709346e22db83",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-27",
+      "sent": true,
+      "total_amount": 1675.0
+    },
+    "run_id": "bench-post-27",
+    "step": "notify"
+  },
+  "295c7c26cb3ae1d9fd79": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:11.104923+00:00",
+    "idempotency_key": "295c7c26cb3ae1d9fd79",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-01",
+      "sent": true,
+      "total_amount": 1025.0
+    },
+    "run_id": "bench-pre-01",
+    "step": "notify"
+  },
+  "2a49682c7e5f3381c5c7": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.134038+00:00",
+    "idempotency_key": "2a49682c7e5f3381c5c7",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-29",
+      "sent": true,
+      "total_amount": 1725.0
+    },
+    "run_id": "bench-pre-29",
+    "step": "notify"
+  },
+  "2e8910291787f70c4364": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.262010+00:00",
+    "idempotency_key": "2e8910291787f70c4364",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-15",
+      "sent": true,
+      "total_amount": 1375.0
+    },
+    "run_id": "bench-post-15",
+    "step": "notify"
+  },
+  "2e931cee526ef10ffb8a": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.544232+00:00",
+    "idempotency_key": "2e931cee526ef10ffb8a",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-19",
+      "total_amount": 1475.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-19",
+    "step": "post_to_ledger"
+  },
+  "2f95deaf33119bcb2e68": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.961125+00:00",
+    "idempotency_key": "2f95deaf33119bcb2e68",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-26",
+      "total_amount": 1650.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-26",
+    "step": "post_to_ledger"
+  },
+  "308a14d16a21d1fc5201": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.520197+00:00",
+    "idempotency_key": "308a14d16a21d1fc5201",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-05",
+      "total_amount": 1125.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-05",
+    "step": "post_to_ledger"
+  },
+  "31697419f1f10420ad4f": {
+    "compensated": true,
+    "compensation_result": {
+      "action": "void_ledger_entry",
+      "status": "reversed"
+    },
+    "created_at": "2026-12-25T05:54:10.972610+00:00",
+    "idempotency_key": "31697419f1f10420ad4f",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "proof-saga-04",
+      "total_amount": 4850.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "proof-saga-04",
+    "step": "post_to_ledger"
+  },
+  "33914232c3a19b73bb07": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.409352+00:00",
+    "idempotency_key": "33914232c3a19b73bb07",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-03",
+      "total_amount": 1075.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-03",
+    "step": "post_to_ledger"
+  },
+  "34315199bf41a641a435": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T06:09:33.871798+00:00",
+    "idempotency_key": "34315199bf41a641a435",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "run-3eecfbc0",
+      "total_amount": 4250.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "run-3eecfbc0",
+    "step": "post_to_ledger"
+  },
+  "34477ea8120f33e8776b": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.242977+00:00",
+    "idempotency_key": "34477ea8120f33e8776b",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-01",
+      "total_amount": 1025.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-01",
+    "step": "post_to_ledger"
+  },
+  "359196a8401be3f7a446": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.673424+00:00",
+    "idempotency_key": "359196a8401be3f7a446",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-21",
+      "sent": true,
+      "total_amount": 1525.0
+    },
+    "run_id": "bench-post-21",
+    "step": "notify"
+  },
+  "38a569d6f09909330649": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:15.014381+00:00",
+    "idempotency_key": "38a569d6f09909330649",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-24",
+      "sent": true,
+      "total_amount": 1600.0
+    },
+    "run_id": "bench-post-24",
+    "step": "notify"
+  },
+  "39f37b65f66ec0c513d0": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.079043+00:00",
+    "idempotency_key": "39f37b65f66ec0c513d0",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-28",
+      "sent": true,
+      "total_amount": 1700.0
+    },
+    "run_id": "bench-pre-28",
+    "step": "notify"
+  },
+  "3d42c38c681b601d5e7d": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.908014+00:00",
+    "idempotency_key": "3d42c38c681b601d5e7d",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-25",
+      "total_amount": 1625.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-25",
+    "step": "post_to_ledger"
+  },
+  "40a8da9101198b4423a0": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:11.433681+00:00",
+    "idempotency_key": "40a8da9101198b4423a0",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-05",
+      "sent": true,
+      "total_amount": 1125.0
+    },
+    "run_id": "bench-pre-05",
+    "step": "notify"
+  },
+  "418092b296f9b2a87fc5": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.883315+00:00",
+    "idempotency_key": "418092b296f9b2a87fc5",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-22",
+      "total_amount": 1550.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-22",
+    "step": "post_to_ledger"
+  },
+  "47bc752d095d09207559": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.044639+00:00",
+    "idempotency_key": "47bc752d095d09207559",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-13",
+      "sent": true,
+      "total_amount": 1325.0
+    },
+    "run_id": "bench-pre-13",
+    "step": "notify"
+  },
+  "48f28816460c172329eb": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T06:09:49.761809+00:00",
+    "idempotency_key": "48f28816460c172329eb",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "run-193eebb9",
+      "sent": true,
+      "total_amount": 4250.0
+    },
+    "run_id": "run-193eebb9",
+    "step": "notify"
+  },
+  "4990eadbaaeb1fd2e952": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.973267+00:00",
+    "idempotency_key": "4990eadbaaeb1fd2e952",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-10",
+      "sent": true,
+      "total_amount": 1250.0
+    },
+    "run_id": "bench-post-10",
+    "step": "notify"
+  },
+  "4f9929c1be73969d026e": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T06:10:11.407190+00:00",
+    "idempotency_key": "4f9929c1be73969d026e",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "run-b71ba885",
+      "total_amount": 4250.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "run-b71ba885",
+    "step": "post_to_ledger"
+  },
+  "4fb14d6d84ad75eb0ecf": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.419604+00:00",
+    "idempotency_key": "4fb14d6d84ad75eb0ecf",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-03",
+      "sent": true,
+      "total_amount": 1075.0
+    },
+    "run_id": "bench-post-03",
+    "step": "notify"
+  },
+  "4fd23b7428f7c413186f": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.575635+00:00",
+    "idempotency_key": "4fd23b7428f7c413186f",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-20",
+      "total_amount": 1500.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-20",
+    "step": "post_to_ledger"
+  },
+  "5105967caae605d7a434": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:15.313678+00:00",
+    "idempotency_key": "5105967caae605d7a434",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-29",
+      "sent": true,
+      "total_amount": 1725.0
+    },
+    "run_id": "bench-post-29",
+    "step": "notify"
+  },
+  "52afeec82cab32851715": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:15.302697+00:00",
+    "idempotency_key": "52afeec82cab32851715",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-29",
+      "total_amount": 1725.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-29",
+    "step": "post_to_ledger"
+  },
+  "57b2b3c9528fb0631c44": {
+    "compensated": true,
+    "compensation_result": {
+      "action": "void_ledger_entry",
+      "status": "reversed"
+    },
+    "created_at": "2026-12-25T06:09:55.640696+00:00",
+    "idempotency_key": "57b2b3c9528fb0631c44",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "run-b2e69542",
+      "total_amount": 4250.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "run-b2e69542",
+    "step": "post_to_ledger"
+  },
+  "5935c8214112efeed774": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.632146+00:00",
+    "idempotency_key": "5935c8214112efeed774",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-21",
+      "total_amount": 1525.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-21",
+    "step": "post_to_ledger"
+  },
+  "59864795c42f7eab4377": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:11.546932+00:00",
+    "idempotency_key": "59864795c42f7eab4377",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-06",
+      "sent": true,
+      "total_amount": 1150.0
+    },
+    "run_id": "bench-pre-06",
+    "step": "notify"
+  },
+  "5a1f60a6b5af57967f1d": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.025020+00:00",
+    "idempotency_key": "5a1f60a6b5af57967f1d",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-27",
+      "sent": true,
+      "total_amount": 1675.0
+    },
+    "run_id": "bench-pre-27",
+    "step": "notify"
+  },
+  "5badebcc62e49b0cbf1c": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T06:10:11.480268+00:00",
+    "idempotency_key": "5badebcc62e49b0cbf1c",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "run-b71ba885",
+      "sent": true,
+      "total_amount": 4250.0
+    },
+    "run_id": "run-b71ba885",
+    "step": "notify"
+  },
+  "5e5d9281ef065a417244": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.122722+00:00",
+    "idempotency_key": "5e5d9281ef065a417244",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-29",
+      "total_amount": 1725.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-29",
+    "step": "post_to_ledger"
+  },
+  "5f3a4b944be8e49d03e1": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:15.251423+00:00",
+    "idempotency_key": "5f3a4b944be8e49d03e1",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-28",
+      "sent": true,
+      "total_amount": 1700.0
+    },
+    "run_id": "bench-post-28",
+    "step": "notify"
+  },
+  "5f9ef3008ab1bd65357d": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:15.371561+00:00",
+    "idempotency_key": "5f9ef3008ab1bd65357d",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-30",
+      "sent": true,
+      "total_amount": 1750.0
+    },
+    "run_id": "bench-post-30",
+    "step": "notify"
+  },
+  "61cd640b1928d79b3bd7": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:10.785575+00:00",
+    "idempotency_key": "61cd640b1928d79b3bd7",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "proof-idempotency-02",
+      "sent": true,
+      "total_amount": 4850.0
+    },
+    "run_id": "proof-idempotency-02",
+    "step": "notify"
+  },
+  "6528be70fadf50c7d3c1": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.425206+00:00",
+    "idempotency_key": "6528be70fadf50c7d3c1",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-17",
+      "total_amount": 1425.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-17",
+    "step": "post_to_ledger"
+  },
+  "697d62502c99200faa61": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.972989+00:00",
+    "idempotency_key": "697d62502c99200faa61",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-26",
+      "sent": true,
+      "total_amount": 1650.0
+    },
+    "run_id": "bench-pre-26",
+    "step": "notify"
+  },
+  "700f67b58c2440b54bde": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.940884+00:00",
+    "idempotency_key": "700f67b58c2440b54bde",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-23",
+      "total_amount": 1575.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-23",
+    "step": "post_to_ledger"
+  },
+  "73af9dfce48a217f4cc3": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.849080+00:00",
+    "idempotency_key": "73af9dfce48a217f4cc3",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-09",
+      "total_amount": 1225.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-09",
+    "step": "post_to_ledger"
+  },
+  "7863348ab89a465caeb4": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.363774+00:00",
+    "idempotency_key": "7863348ab89a465caeb4",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-16",
+      "total_amount": 1400.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-16",
+    "step": "post_to_ledger"
+  },
+  "78bde2065a7c42f6f777": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.894709+00:00",
+    "idempotency_key": "78bde2065a7c42f6f777",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-22",
+      "sent": true,
+      "total_amount": 1550.0
+    },
+    "run_id": "bench-post-22",
+    "step": "notify"
+  },
+  "7d503bc7e0eb4b569685": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.018820+00:00",
+    "idempotency_key": "7d503bc7e0eb4b569685",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-11",
+      "total_amount": 1275.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-11",
+    "step": "post_to_ledger"
+  },
+  "7da330b908650ce44a6e": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.686294+00:00",
+    "idempotency_key": "7da330b908650ce44a6e",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-22",
+      "total_amount": 1550.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-22",
+    "step": "post_to_ledger"
+  },
+  "8065ecb3912ed0333d39": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.190690+00:00",
+    "idempotency_key": "8065ecb3912ed0333d39",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-30",
+      "sent": true,
+      "total_amount": 1750.0
+    },
+    "run_id": "bench-pre-30",
+    "step": "notify"
+  },
+  "808bb4cb0c6ed70fbc84": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.354073+00:00",
+    "idempotency_key": "808bb4cb0c6ed70fbc84",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-02",
+      "total_amount": 1050.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-02",
+    "step": "post_to_ledger"
+  },
+  "824ba2215f5c39ec326f": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.696581+00:00",
+    "idempotency_key": "824ba2215f5c39ec326f",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-07",
+      "sent": true,
+      "total_amount": 1175.0
+    },
+    "run_id": "bench-post-07",
+    "step": "notify"
+  },
+  "861d9c5df4ad04878f93": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:11.695006+00:00",
+    "idempotency_key": "861d9c5df4ad04878f93",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-08",
+      "sent": true,
+      "total_amount": 1200.0
+    },
+    "run_id": "bench-pre-08",
+    "step": "notify"
+  },
+  "8a37a5f5bb678403e2de": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:11.879958+00:00",
+    "idempotency_key": "8a37a5f5bb678403e2de",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-11",
+      "total_amount": 1275.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-11",
+    "step": "post_to_ledger"
+  },
+  "8c3e7b1d77a1c97cee12": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.146437+00:00",
+    "idempotency_key": "8c3e7b1d77a1c97cee12",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-13",
+      "sent": true,
+      "total_amount": 1325.0
+    },
+    "run_id": "bench-post-13",
+    "step": "notify"
+  },
+  "8e8561102d2f349c2e03": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:10.920181+00:00",
+    "idempotency_key": "8e8561102d2f349c2e03",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "proof-hitl-03",
+      "sent": true,
+      "total_amount": 4850.0
+    },
+    "run_id": "proof-hitl-03",
+    "step": "notify"
+  },
+  "9569866585382e6426df": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:11.684027+00:00",
+    "idempotency_key": "9569866585382e6426df",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-08",
+      "total_amount": 1200.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-08",
+    "step": "post_to_ledger"
+  },
+  "9977a02c322bfdebc2dd": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:15.134630+00:00",
+    "idempotency_key": "9977a02c322bfdebc2dd",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-26",
+      "sent": true,
+      "total_amount": 1650.0
+    },
+    "run_id": "bench-post-26",
+    "step": "notify"
+  },
+  "9fbbf388c5502496ffc8": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:15.059599+00:00",
+    "idempotency_key": "9fbbf388c5502496ffc8",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-25",
+      "total_amount": 1625.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-25",
+    "step": "post_to_ledger"
+  },
+  "a05ff3d59118dab38348": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.462357+00:00",
+    "idempotency_key": "a05ff3d59118dab38348",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-04",
+      "total_amount": 1100.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-04",
+    "step": "post_to_ledger"
+  },
+  "a079b130e717820f7ff2": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.342275+00:00",
+    "idempotency_key": "a079b130e717820f7ff2",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-17",
+      "sent": true,
+      "total_amount": 1425.0
+    },
+    "run_id": "bench-pre-17",
+    "step": "notify"
+  },
+  "a442bfc4bd76cbf875ca": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:10.774508+00:00",
+    "idempotency_key": "a442bfc4bd76cbf875ca",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "proof-idempotency-02",
+      "total_amount": 4850.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "proof-idempotency-02",
+    "step": "post_to_ledger"
+  },
+  "a444f9a274f858f65f92": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:10.723486+00:00",
+    "idempotency_key": "a444f9a274f858f65f92",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "proof-crash-resume-01",
+      "sent": true,
+      "total_amount": 4850.0
+    },
+    "run_id": "proof-crash-resume-01",
+    "step": "notify"
+  },
+  "a64ebd7f93190c84fc63": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.254609+00:00",
+    "idempotency_key": "a64ebd7f93190c84fc63",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-01",
+      "sent": true,
+      "total_amount": 1025.0
+    },
+    "run_id": "bench-post-01",
+    "step": "notify"
+  },
+  "a844b83a22c9fccc3c3e": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:11.838924+00:00",
+    "idempotency_key": "a844b83a22c9fccc3c3e",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-10",
+      "sent": true,
+      "total_amount": 1250.0
+    },
+    "run_id": "bench-pre-10",
+    "step": "notify"
+  },
+  "a8628df066187b68e110": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.196695+00:00",
+    "idempotency_key": "a8628df066187b68e110",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-15",
+      "total_amount": 1375.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-15",
+    "step": "post_to_ledger"
+  },
+  "a88868ba91c1528d20dc": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.035976+00:00",
+    "idempotency_key": "a88868ba91c1528d20dc",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-13",
+      "total_amount": 1325.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-13",
+    "step": "post_to_ledger"
+  },
+  "a8b0dfce7511004b3589": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.202717+00:00",
+    "idempotency_key": "a8b0dfce7511004b3589",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-14",
+      "sent": true,
+      "total_amount": 1350.0
+    },
+    "run_id": "bench-post-14",
+    "step": "notify"
+  },
+  "aaec849177235c9c3dd9": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:11.537393+00:00",
+    "idempotency_key": "aaec849177235c9c3dd9",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-06",
+      "total_amount": 1150.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-06",
+    "step": "post_to_ledger"
+  },
+  "ab0e3e6502ed7759201f": {
+    "compensated": true,
+    "compensation_result": {
+      "action": "void_ledger_entry",
+      "status": "reversed"
+    },
+    "created_at": "2026-12-25T06:09:56.566557+00:00",
+    "idempotency_key": "ab0e3e6502ed7759201f",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "run-331ca24b",
+      "total_amount": 4250.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "run-331ca24b",
+    "step": "post_to_ledger"
+  },
+  "ad4e7826de11194521b2": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.686790+00:00",
+    "idempotency_key": "ad4e7826de11194521b2",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-07",
+      "total_amount": 1175.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-07",
+    "step": "post_to_ledger"
+  },
+  "b12aa16b06baf037c879": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.531049+00:00",
+    "idempotency_key": "b12aa16b06baf037c879",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-05",
+      "sent": true,
+      "total_amount": 1125.0
+    },
+    "run_id": "bench-post-05",
+    "step": "notify"
+  },
+  "b46c9f0af3c6dc4a1ebf": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.089769+00:00",
+    "idempotency_key": "b46c9f0af3c6dc4a1ebf",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-12",
+      "sent": true,
+      "total_amount": 1300.0
+    },
+    "run_id": "bench-post-12",
+    "step": "notify"
+  },
+  "bb3f40736ba17e523428": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.810026+00:00",
+    "idempotency_key": "bb3f40736ba17e523428",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-24",
+      "sent": true,
+      "total_amount": 1600.0
+    },
+    "run_id": "bench-pre-24",
+    "step": "notify"
+  },
+  "bdf881691f10c202cb1c": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:11.995439+00:00",
+    "idempotency_key": "bdf881691f10c202cb1c",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-12",
+      "sent": true,
+      "total_amount": 1300.0
+    },
+    "run_id": "bench-pre-12",
+    "step": "notify"
+  },
+  "bee9b72acddd75ba2048": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.800457+00:00",
+    "idempotency_key": "bee9b72acddd75ba2048",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-24",
+      "total_amount": 1600.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-24",
+    "step": "post_to_ledger"
+  },
+  "bf6453560d479ce9f457": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:10.908654+00:00",
+    "idempotency_key": "bf6453560d479ce9f457",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "proof-hitl-03",
+      "total_amount": 4850.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "proof-hitl-03",
+    "step": "post_to_ledger"
+  },
+  "c218beba415003d1b037": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.956744+00:00",
+    "idempotency_key": "c218beba415003d1b037",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-23",
+      "sent": true,
+      "total_amount": 1575.0
+    },
+    "run_id": "bench-post-23",
+    "step": "notify"
+  },
+  "c4cd4bc35db44a2326c0": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.250817+00:00",
+    "idempotency_key": "c4cd4bc35db44a2326c0",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-15",
+      "total_amount": 1375.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-15",
+    "step": "post_to_ledger"
+  },
+  "c83fc0034069f4672ab0": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.204968+00:00",
+    "idempotency_key": "c83fc0034069f4672ab0",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-15",
+      "sent": true,
+      "total_amount": 1375.0
+    },
+    "run_id": "bench-pre-15",
+    "step": "notify"
+  },
+  "c9196a5074011180e385": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.743926+00:00",
+    "idempotency_key": "c9196a5074011180e385",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-23",
+      "total_amount": 1575.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-23",
+    "step": "post_to_ledger"
+  },
+  "c9fb22d5d34e5709e4b4": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.331263+00:00",
+    "idempotency_key": "c9fb22d5d34e5709e4b4",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-17",
+      "total_amount": 1425.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-17",
+    "step": "post_to_ledger"
+  },
+  "caea10b7869c56889e0b": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:11.420161+00:00",
+    "idempotency_key": "caea10b7869c56889e0b",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-05",
+      "total_amount": 1125.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-05",
+    "step": "post_to_ledger"
+  },
+  "cc5ab045a6be3a7818a0": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.555730+00:00",
+    "idempotency_key": "cc5ab045a6be3a7818a0",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-19",
+      "sent": true,
+      "total_amount": 1475.0
+    },
+    "run_id": "bench-post-19",
+    "step": "notify"
+  },
+  "d13bfc5f8ba5a5cddb93": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.532819+00:00",
+    "idempotency_key": "d13bfc5f8ba5a5cddb93",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-19",
+      "sent": true,
+      "total_amount": 1475.0
+    },
+    "run_id": "bench-pre-19",
+    "step": "notify"
+  },
+  "d1ab8795f10b2b25b454": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.523430+00:00",
+    "idempotency_key": "d1ab8795f10b2b25b454",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-19",
+      "total_amount": 1475.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-19",
+    "step": "post_to_ledger"
+  },
+  "d1e4ffabc23bc4d7a947": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.078562+00:00",
+    "idempotency_key": "d1e4ffabc23bc4d7a947",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-12",
+      "total_amount": 1300.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-12",
+    "step": "post_to_ledger"
+  },
+  "d2622c0c2de709d5618f": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.793093+00:00",
+    "idempotency_key": "d2622c0c2de709d5618f",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-08",
+      "total_amount": 1200.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-08",
+    "step": "post_to_ledger"
+  },
+  "d2d6b5171fae3d32309e": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:11.986187+00:00",
+    "idempotency_key": "d2d6b5171fae3d32309e",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-12",
+      "total_amount": 1300.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-12",
+    "step": "post_to_ledger"
+  },
+  "d355ef8c79147f324550": {
+    "compensated": true,
+    "compensation_result": {
+      "action": "void_ledger_entry",
+      "status": "reversed"
+    },
+    "created_at": "2026-12-25T06:09:26.016173+00:00",
+    "idempotency_key": "d355ef8c79147f324550",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "run-ab04dcce",
+      "total_amount": 4250.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "run-ab04dcce",
+    "step": "post_to_ledger"
+  },
+  "d52d50fc8ae6b0e5fa25": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:15.120060+00:00",
+    "idempotency_key": "d52d50fc8ae6b0e5fa25",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-26",
+      "total_amount": 1650.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-26",
+    "step": "post_to_ledger"
+  },
+  "d5a91f3d185e3a8d779a": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.614740+00:00",
+    "idempotency_key": "d5a91f3d185e3a8d779a",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-20",
+      "sent": true,
+      "total_amount": 1500.0
+    },
+    "run_id": "bench-post-20",
+    "step": "notify"
+  },
+  "d5b54809ef84aa68284c": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.015309+00:00",
+    "idempotency_key": "d5b54809ef84aa68284c",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-27",
+      "total_amount": 1675.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-27",
+    "step": "post_to_ledger"
+  },
+  "d88392dd85b962a79dad": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.588015+00:00",
+    "idempotency_key": "d88392dd85b962a79dad",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-06",
+      "sent": true,
+      "total_amount": 1150.0
+    },
+    "run_id": "bench-post-06",
+    "step": "notify"
+  },
+  "d9484ee2763ee1e520c5": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:15.071393+00:00",
+    "idempotency_key": "d9484ee2763ee1e520c5",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-25",
+      "sent": true,
+      "total_amount": 1625.0
+    },
+    "run_id": "bench-post-25",
+    "step": "notify"
+  },
+  "da48b4b433c576e28de8": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.365799+00:00",
+    "idempotency_key": "da48b4b433c576e28de8",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-02",
+      "sent": true,
+      "total_amount": 1050.0
+    },
+    "run_id": "bench-post-02",
+    "step": "notify"
+  },
+  "e124e0f59ea082844bae": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.804757+00:00",
+    "idempotency_key": "e124e0f59ea082844bae",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-08",
+      "sent": true,
+      "total_amount": 1200.0
+    },
+    "run_id": "bench-post-08",
+    "step": "notify"
+  },
+  "e226febd616b0bf3d3e4": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:11.310033+00:00",
+    "idempotency_key": "e226febd616b0bf3d3e4",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-03",
+      "sent": true,
+      "total_amount": 1075.0
+    },
+    "run_id": "bench-pre-03",
+    "step": "notify"
+  },
+  "e388076c21b8beddf261": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.917536+00:00",
+    "idempotency_key": "e388076c21b8beddf261",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-25",
+      "sent": true,
+      "total_amount": 1625.0
+    },
+    "run_id": "bench-pre-25",
+    "step": "notify"
+  },
+  "e7c7412f4e7088f51bd0": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.378330+00:00",
+    "idempotency_key": "e7c7412f4e7088f51bd0",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-16",
+      "sent": true,
+      "total_amount": 1400.0
+    },
+    "run_id": "bench-post-16",
+    "step": "notify"
+  },
+  "e9011d173068fa55b03c": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.961312+00:00",
+    "idempotency_key": "e9011d173068fa55b03c",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-10",
+      "total_amount": 1250.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-10",
+    "step": "post_to_ledger"
+  },
+  "eaa345615ed124feb56f": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:15.358755+00:00",
+    "idempotency_key": "eaa345615ed124feb56f",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-30",
+      "total_amount": 1750.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-30",
+    "step": "post_to_ledger"
+  },
+  "ed7bafcb5d64cd159c4d": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:11.368028+00:00",
+    "idempotency_key": "ed7bafcb5d64cd159c4d",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-04",
+      "sent": true,
+      "total_amount": 1100.0
+    },
+    "run_id": "bench-pre-04",
+    "step": "notify"
+  },
+  "efb50780903c091c849d": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.859533+00:00",
+    "idempotency_key": "efb50780903c091c849d",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-09",
+      "sent": true,
+      "total_amount": 1225.0
+    },
+    "run_id": "bench-post-09",
+    "step": "notify"
+  },
+  "f046b4f10c7f6cbdcde2": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:11.829777+00:00",
+    "idempotency_key": "f046b4f10c7f6cbdcde2",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-10",
+      "total_amount": 1250.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-10",
+    "step": "post_to_ledger"
+  },
+  "f0a1c2c5f7c1bbee5ad6": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.151583+00:00",
+    "idempotency_key": "f0a1c2c5f7c1bbee5ad6",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-14",
+      "sent": true,
+      "total_amount": 1350.0
+    },
+    "run_id": "bench-pre-14",
+    "step": "notify"
+  },
+  "f219ab441e982fdb7e03": {
+    "compensated": true,
+    "compensation_result": {
+      "action": "void_ledger_entry",
+      "status": "reversed"
+    },
+    "created_at": "2026-12-25T06:10:03.905255+00:00",
+    "idempotency_key": "f219ab441e982fdb7e03",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "run-b72e8799",
+      "total_amount": 4250.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "run-b72e8799",
+    "step": "post_to_ledger"
+  },
+  "f2b53fea4eb39ec1aa9e": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T06:09:49.681608+00:00",
+    "idempotency_key": "f2b53fea4eb39ec1aa9e",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "run-193eebb9",
+      "total_amount": 4250.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "run-193eebb9",
+    "step": "post_to_ledger"
+  },
+  "f56c39c91000f55f86b6": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.472933+00:00",
+    "idempotency_key": "f56c39c91000f55f86b6",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-04",
+      "sent": true,
+      "total_amount": 1100.0
+    },
+    "run_id": "bench-post-04",
+    "step": "notify"
+  },
+  "f5b6544af08a79bd41a0": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.142193+00:00",
+    "idempotency_key": "f5b6544af08a79bd41a0",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-pre-14",
+      "total_amount": 1350.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-pre-14",
+    "step": "post_to_ledger"
+  },
+  "f661b3f934c2f7184fdd": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.032225+00:00",
+    "idempotency_key": "f661b3f934c2f7184fdd",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-11",
+      "sent": true,
+      "total_amount": 1275.0
+    },
+    "run_id": "bench-post-11",
+    "step": "notify"
+  },
+  "f718059f16e170a9e58c": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:13.577746+00:00",
+    "idempotency_key": "f718059f16e170a9e58c",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-06",
+      "total_amount": 1150.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-06",
+    "step": "post_to_ledger"
+  },
+  "f7a53917e5a9c6608e6f": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.497982+00:00",
+    "idempotency_key": "f7a53917e5a9c6608e6f",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-18",
+      "sent": true,
+      "total_amount": 1450.0
+    },
+    "run_id": "bench-post-18",
+    "step": "notify"
+  },
+  "f9c9cba335f0c0a71b3f": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.642112+00:00",
+    "idempotency_key": "f9c9cba335f0c0a71b3f",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-21",
+      "sent": true,
+      "total_amount": 1525.0
+    },
+    "run_id": "bench-pre-21",
+    "step": "notify"
+  },
+  "fce490eb027cdaab7785": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.437909+00:00",
+    "idempotency_key": "fce490eb027cdaab7785",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-post-17",
+      "sent": true,
+      "total_amount": 1425.0
+    },
+    "run_id": "bench-post-17",
+    "step": "notify"
+  },
+  "fd7577fafdaa1bb0f8cd": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:14.135732+00:00",
+    "idempotency_key": "fd7577fafdaa1bb0f8cd",
+    "result": {
+      "category": "CLOUD_INFRASTRUCTURE",
+      "entry_id": "LED-OICE",
+      "invoice_number": "OICE",
+      "posted": true,
+      "run_id": "bench-post-13",
+      "total_amount": 1325.0,
+      "vendor": "acme cloud"
+    },
+    "run_id": "bench-post-13",
+    "step": "post_to_ledger"
+  },
+  "fe3332e1aded33d8583a": {
+    "compensated": false,
+    "compensation_result": null,
+    "created_at": "2026-12-25T05:54:12.754307+00:00",
+    "idempotency_key": "fe3332e1aded33d8583a",
+    "result": {
+      "channel": "finance-alerts",
+      "invoice_number": "OICE",
+      "run_id": "bench-pre-23",
+      "sent": true,
+      "total_amount": 1575.0
+    },
+    "run_id": "bench-pre-23",
+    "step": "notify"
+  }
+}
