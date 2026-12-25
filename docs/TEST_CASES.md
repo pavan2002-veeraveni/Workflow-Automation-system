@@ -13,7 +13,8 @@ All 7 unit and integration tests in `backend/tests/test_workflow.py` were execut
 | `TC-07` | `test_07_observability_metrics_computation` | Verifies structured JSONL events aggregate into per-step reliability metrics. | **PASS** |
 
 ## Live Proof Suite Verification (`backend/scripts/run_proofs.py`)
-1. **Crash & Resume (`proof-crash-resume-01`):** Subprocess killed via `SIGKILL` mid-run after `ingest` and `check_vendor` completed. On resume, both steps were skipped (`skipped_on_resume: ["ingest", "check_vendor"]`) and the run reached `completed`.
-2. **Double-Run Idempotency (`proof-idempotency-02`):** Ledger count remained `4` after Run 1 and `4` after Run 2 (`duplicate_side_effects: 0`).
-3. **HITL Gate (`proof-hitl-03`):** Paused at `review`, persisted to SQLite, resumed upon approval to `completed`.
-4. **Saga Rollback (`proof-saga-04`):** `notify` dead-lettered -> `post_to_ledger` compensated (`action: void_ledger_entry`, `status: reversed`).
+1. **Crash & Resume (`proof-crash-resume-01`):** Subprocess killed via `SIGKILL` mid-run after `ingest` and `check_vendor` completed. On resume, both steps were skipped (`skipped_on_resume: ["ingest", "check_vendor"]`) and the run reached `completed`. Saved to `traces/trace_01_crash_resume.json`.
+2. **Double-Run Idempotency (`proof-idempotency-02`):** Ledger count remained `4` after Run 1 and `4` after Run 2 (`duplicate_side_effects: 0`). Saved to `traces/trace_04_double_run_idempotency.json`.
+3. **HITL Gate (`proof-hitl-03`):** Paused at `review`, persisted to SQLite, resumed upon approval to `completed` (extracted `invoice_number: "INV-2026-4402"`, `total_amount: 4850.0`). Saved to `traces/trace_02_hitl_approval.json`.
+4. **Saga Rollback (`proof-saga-04`):** `notify` dead-lettered -> `post_to_ledger` compensated (`action: void_ledger_entry`, `status: reversed`). Saved to `traces/trace_03_saga_compensation.json`.
+5. **Summary Transcripts:** See [`docs/TRANSCRIPTS.md`](TRANSCRIPTS.md).

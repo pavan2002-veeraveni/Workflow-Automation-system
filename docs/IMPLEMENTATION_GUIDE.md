@@ -3,10 +3,10 @@
 ## 1. Backend Modules (`backend/`)
 - **`engine.py`**: Implements `Step`, `topological_levels()`, `run_workflow()`, `_execute_single_step()`, and `_run_compensations()`. Thread-safe SQLite access via `_DB_LOCK`.
 - **`idempotent.py`**: Implements `idempotency_key(step, payload)` using SHA-256 over canonical sorted JSON (strictly no timestamps or random UUIDs). `once()` checks both `side_effects.json` and SQLite before executing `effect(payload)`.
-- **`agent_runtime.py`**: Bounded `DocumentAgent` implementing a 4-step Reason -> Act -> Observe loop (`normalize_text`, `classify_category`, `extract_amount`, `extract_invoice_id`). Supports external LLM via `OPENAI_API_KEY` env var with a zero-key deterministic local fallback.
-- **`steps.py`**: Defines the 7-step `build_invoice_workflow()` DAG, including `compensate_ledger` for Saga rollbacks.
-- **`observability.py`**: Appends structured JSON lines to `events.jsonl` and SQLite `events`, and computes per-step reliability (`success_rate_pct`, `mean_attempts`, `p95_duration_ms`, `dead_letter_count`).
-- **`api.py`**: FastAPI server exposing `/api/workflow/definition`, `/api/runs`, `/api/runs/{run_id}/resume`, `/api/runs/{run_id}/approve/{step_id}`, `/api/ledger`, `/api/observability/events`, and `/api/observability/metrics`.
+- **`agent_runtime.py`**: Bounded `DocumentAgent` implementing a 4-step Reason -> Act -> Observe loop (`normalize_text`, `classify_category`, `extract_amount`, `extract_invoice_id`) using a deterministic local runtime (`deterministic_local_agent`) with zero API keys required.
+- **`steps.py`**: Defines the 7-step `build_invoice_workflow(classify_retries=4)` DAG, including `compensate_ledger` for Saga rollbacks.
+- **`observability.py`**: Appends structured JSON lines to `events.jsonl` and SQLite `events`, and computes per-step reliability (`success_rate_pct`, `mean_attempts`, `p95_duration_ms`, `dead_letter_count`). Supports `WORKFLOW_EVENTS_PATH` and `WORKFLOW_DB_PATH`.
+- **`api.py`**: FastAPI server initializing all SQLite tables on startup and exposing `/api/health`, `/api/workflow/definition`, `/api/runs`, `/api/runs/{run_id}/resume`, `/api/runs/{run_id}/approve/{step_id}`, `/api/ledger`, `/api/observability/events`, and `/api/observability/metrics`.
 
 ## 2. Frontend Modules (`frontend/src/`)
 - **`App.tsx`**: Coordinates state and polls observability endpoints after every workflow action.
@@ -20,16 +20,16 @@
 ```bash
 cd backend
 pip install -r requirements.txt
-uvicorn api:app --reload --port 8000
+uvicorn api:app --reload --port 8011
 ```
 ### Frontend
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 ### Automated Proofs & Tests
 ```bash
-python backend/tests/test_workflow.py
+python -m pytest backend/tests/test_workflow.py -v
 python backend/scripts/run_proofs.py
 ```

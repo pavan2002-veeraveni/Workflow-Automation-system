@@ -51,8 +51,12 @@ Implementing true crash-and-resume via SQLite also clarified why step-level pers
 Finally, pairing the Human-in-the-Loop approval gate with Saga compensating transactions closed the gap between a simple DAG script and a resilient financial workflow. Pausing before `post_to_ledger` ensures a human inspects extracted invoice totals before money moves, while the reverse-order Saga rollback (`void_ledger_entry`) guarantees that if downstream notification dead-letters, the ledger returns cleanly to its prior state. Containerizing the stack and automating end-to-end proofs in GitHub Actions verified that every guarantee holds outside a developer laptop.
 
 ## Documentation
-- [Execution Transcripts (Tasks 1–3 & Stretch)](docs/TRANSCRIPTS.md)
-- [30-Run Reliability Report](docs/RELIABILITY_REPORT.md)
 - [System Design & Architecture](docs/SYSTEM_DESIGN.md)
 - [Implementation Guide](docs/IMPLEMENTATION_GUIDE.md)
+- [API Reference](docs/API_REFERENCE.md)
+- [Docker & Deployment Guide](docs/DOCKER_AND_DEPLOYMENT.md)
+- [CI/CD Pipeline Guide](docs/CICD_PIPELINE.md)
+- [Assessment Checklist & Rubric Mapping](docs/ASSESSMENT_CHECKLIST.md)
 - [Test Cases & Verification](docs/TEST_CASES.md)
+- [Execution Transcripts (Tasks 1–3 & Stretch)](docs/TRANSCRIPTS.md)
+- [30-Run Reliability Report](docs/RELIABILITY_REPORT.md)
