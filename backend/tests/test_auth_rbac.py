@@ -198,6 +198,36 @@ class TestAuthAndRBAC(unittest.TestCase):
         viewer_hdr = self._login("viewer", "ViewerPass123!")
         self.assertEqual(self.client.post("/api/runs", json={"run_id": "v-promoted"}, headers=viewer_hdr).status_code, 200)
 
+    def test_06_serverless_multi_instance_token_compatibility(self):
+        import os
+
+        db_b = self.tmp_path / "instance_b.db"
+        auth.init_auth_db(db_b, seed_demo=True)
+
+        # Demo user IDs must match identically across separate SQLite instances
+        admin_a = auth.authenticate_user("admin", "AdminPass123!", db_path=self.db_path)
+        admin_b = auth.authenticate_user("admin", "AdminPass123!", db_path=db_b)
+        self.assertEqual(admin_a["id"], "usr-demo-admin")
+        self.assertEqual(admin_a["id"], admin_b["id"])
+
+        # Self-registered user token minted on Instance A resolves on Instance B under VERCEL=1
+        reg_user = auth.create_user("clouduser", "StrongPass123!", role="viewer", db_path=self.db_path)
+        tok = auth.create_access_token(reg_user["id"], reg_user["username"], reg_user["role"], db_path=self.db_path)
+        payload = auth.decode_access_token(tok, db_path=self.db_path)
+
+        prev_vercel = os.environ.get("VERCEL")
+        os.environ["VERCEL"] = "1"
+        try:
+            resolved = auth.resolve_user_for_token(payload, db_path=db_b)
+            self.assertIsNotNone(resolved)
+            self.assertEqual(resolved["username"], "clouduser")
+            self.assertEqual(resolved["role"], "viewer")
+        finally:
+            if prev_vercel is None:
+                os.environ.pop("VERCEL", None)
+            else:
+                os.environ["VERCEL"] = prev_vercel
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

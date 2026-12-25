@@ -66,12 +66,13 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
     },
 }
 
-# Local/demo seed accounts (disable in strict production via AUTH_SEED_DEMO_USERS=false)
+# Local/demo seed accounts with deterministic IDs so every serverless instance matches
+# (disable in strict production via AUTH_SEED_DEMO_USERS=false)
 _DEMO_SEED_ACCOUNTS = [
-    ("admin", "AdminPass123!", "admin"),
-    ("approver", "ApproverPass123!", "approver"),
-    ("operator", "OperatorPass123!", "operator"),
-    ("viewer", "ViewerPass123!", "viewer"),
+    ("usr-demo-admin", "admin", "AdminPass123!", "admin"),
+    ("usr-demo-approver", "approver", "ApproverPass123!", "approver"),
+    ("usr-demo-operator", "operator", "OperatorPass123!", "operator"),
+    ("usr-demo-viewer", "viewer", "ViewerPass123!", "viewer"),
 ]
 
 
@@ -223,12 +224,12 @@ def init_auth_db(db_path: pathlib.Path = DEFAULT_DB_PATH, seed_demo: Optional[bo
         conn.commit()
 
         if seed_demo:
-            for uname, pwd, role in _DEMO_SEED_ACCOUNTS:
+            for uid, uname, pwd, role in _DEMO_SEED_ACCOUNTS:
                 existing = conn.execute("SELECT id FROM users WHERE username=?", (uname,)).fetchone()
                 if not existing:
                     conn.execute(
                         "INSERT INTO users (id, username, password_hash, role, is_active, created_at) VALUES (?, ?, ?, ?, 1, ?)",
-                        (f"usr-{uuid.uuid4().hex[:8]}", uname, hash_password(pwd), role, _utc_now()),
+                        (uid, uname, hash_password(pwd), role, _utc_now()),
                     )
             conn.commit()
         conn.close()
@@ -297,6 +298,57 @@ def get_user_by_id(user_id: str, db_path: pathlib.Path = DEFAULT_DB_PATH) -> Opt
     if not row or not row["is_active"]:
         return None
     return _serialize_user(row)
+
+
+def get_user_by_username(username: str, db_path: pathlib.Path = DEFAULT_DB_PATH) -> Optional[dict[str, Any]]:
+    init_auth_db(db_path)
+    with _AUTH_LOCK:
+        conn = sqlite3.connect(str(db_path), check_same_thread=False)
+        conn.row_factory = sqlite3.Row
+        row = conn.execute("SELECT * FROM users WHERE username=?", (username.strip().lower(),)).fetchone()
+        conn.close()
+    if not row:
+        return None
+    return _serialize_user(row)
+
+
+def resolve_user_for_token(payload: dict[str, Any], db_path: pathlib.Path = DEFAULT_DB_PATH) -> Optional[dict[str, Any]]:
+    """
+    Resolve an authenticated user from a verified JWT payload.
+    - Checks SQLite by `sub` first (enforces active flag and live role updates).
+    - On ephemeral serverless filesystems (VERCEL=1), if a cold instance's `/tmp` DB
+      does not yet contain a user created on another instance, falls back to username
+      lookup or the cryptographically verified JWT claims (unless explicitly deactivated).
+    """
+    sub = payload.get("sub", "")
+    username = str(payload.get("username", "")).strip().lower()
+    role = str(payload.get("role", ""))
+
+    init_auth_db(db_path)
+    with _AUTH_LOCK:
+        conn = sqlite3.connect(str(db_path), check_same_thread=False)
+        conn.row_factory = sqlite3.Row
+        row = conn.execute("SELECT * FROM users WHERE id=?", (sub,)).fetchone()
+        if row:
+            conn.close()
+            return _serialize_user(row) if row["is_active"] else None
+        if os.getenv("VERCEL") and username:
+            by_name = conn.execute("SELECT * FROM users WHERE username=?", (username,)).fetchone()
+            conn.close()
+            if by_name:
+                return _serialize_user(by_name) if by_name["is_active"] else None
+            if role in VALID_ROLES:
+                return {
+                    "id": sub,
+                    "username": username,
+                    "role": role,
+                    "is_active": True,
+                    "permissions": get_permissions(role),
+                    "created_at": _utc_now(),
+                }
+            return None
+        conn.close()
+    return None
 
 
 def list_users(db_path: pathlib.Path = DEFAULT_DB_PATH) -> list[dict[str, Any]]:

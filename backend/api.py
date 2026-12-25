@@ -84,7 +84,7 @@ def get_current_user(authorization: Optional[str] = Header(default=None)) -> dic
             detail=f"Invalid authentication token: {exc}",
             headers={"WWW-Authenticate": "Bearer"},
         )
-    user = auth.get_user_by_id(payload.get("sub", ""), db_path=engine.DEFAULT_DB_PATH)
+    user = auth.resolve_user_for_token(payload, db_path=engine.DEFAULT_DB_PATH)
     if not user:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
