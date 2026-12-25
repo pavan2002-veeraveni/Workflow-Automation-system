@@ -17,9 +17,8 @@ from typing import Any, Callable, Optional
 from observability import emit_event, init_events_db, DEFAULT_EVENTS_PATH
 
 _DB_LOCK = threading.Lock()
-DEFAULT_DB_PATH = pathlib.Path(
-    os.getenv("WORKFLOW_DB_PATH", str(pathlib.Path(__file__).resolve().parent / "runs.db"))
-)
+_DEFAULT_LOCAL_DB = pathlib.Path("/tmp/runs.db") if os.getenv("VERCEL") else (pathlib.Path(__file__).resolve().parent / "runs.db")
+DEFAULT_DB_PATH = pathlib.Path(os.getenv("WORKFLOW_DB_PATH", str(_DEFAULT_LOCAL_DB)))
 
 
 def _utc_now() -> str:

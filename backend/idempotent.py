@@ -13,12 +13,10 @@ from typing import Any, Callable, Optional
 
 _LOCK = threading.Lock()
 _BACKEND_DIR = pathlib.Path(__file__).resolve().parent
-DEFAULT_LEDGER_PATH = pathlib.Path(
-    os.getenv("WORKFLOW_LEDGER_PATH", str(_BACKEND_DIR.parent / "side_effects.json"))
-)
-DEFAULT_DB_PATH = pathlib.Path(
-    os.getenv("WORKFLOW_DB_PATH", str(_BACKEND_DIR / "runs.db"))
-)
+_DEFAULT_LOCAL_LEDGER = pathlib.Path("/tmp/side_effects.json") if os.getenv("VERCEL") else (_BACKEND_DIR.parent / "side_effects.json")
+_DEFAULT_LOCAL_DB = pathlib.Path("/tmp/runs.db") if os.getenv("VERCEL") else (_BACKEND_DIR / "runs.db")
+DEFAULT_LEDGER_PATH = pathlib.Path(os.getenv("WORKFLOW_LEDGER_PATH", str(_DEFAULT_LOCAL_LEDGER)))
+DEFAULT_DB_PATH = pathlib.Path(os.getenv("WORKFLOW_DB_PATH", str(_DEFAULT_LOCAL_DB)))
 
 
 def _utc_now() -> str:

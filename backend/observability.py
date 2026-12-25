@@ -13,12 +13,10 @@ from typing import Any, Optional
 
 _LOCK = threading.Lock()
 _BACKEND_DIR = pathlib.Path(__file__).resolve().parent
-DEFAULT_EVENTS_PATH = pathlib.Path(
-    os.getenv("WORKFLOW_EVENTS_PATH", str(_BACKEND_DIR.parent / "events.jsonl"))
-)
-DEFAULT_DB_PATH = pathlib.Path(
-    os.getenv("WORKFLOW_DB_PATH", str(_BACKEND_DIR / "runs.db"))
-)
+_DEFAULT_LOCAL_EVENTS = pathlib.Path("/tmp/events.jsonl") if os.getenv("VERCEL") else (_BACKEND_DIR.parent / "events.jsonl")
+_DEFAULT_LOCAL_DB = pathlib.Path("/tmp/runs.db") if os.getenv("VERCEL") else (_BACKEND_DIR / "runs.db")
+DEFAULT_EVENTS_PATH = pathlib.Path(os.getenv("WORKFLOW_EVENTS_PATH", str(_DEFAULT_LOCAL_EVENTS)))
+DEFAULT_DB_PATH = pathlib.Path(os.getenv("WORKFLOW_DB_PATH", str(_DEFAULT_LOCAL_DB)))
 
 
 def _utc_now() -> str:

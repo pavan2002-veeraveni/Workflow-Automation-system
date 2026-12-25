@@ -10,3 +10,7 @@ backend/runs.db
 backend/runs.db-*
 .auth_secret
 backend/.auth_secret
+.vercel
+
+.vercel
+.env*
